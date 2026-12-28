@@ -1,0 +1,7 @@
+tensorflow==2.21.0
+librosa
+numpy
+scipy
+soundfile
+gradio
+spaces
