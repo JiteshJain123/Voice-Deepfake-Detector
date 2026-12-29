@@ -262,13 +262,11 @@ def check_voice(audio_path):
 
     except Exception as error:
 
-        print(f"Voice detection error: {error}")
+        import traceback
 
-        return (
-            None,
-            "Unable to process this audio. "
-            "Please try another audio file."
-        )
+        traceback.print_exc()
+
+        return None, f"Error: {type(error).__name__}: {str(error)}"
 
 
 # --------------------------------------------------
