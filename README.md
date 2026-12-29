@@ -1,208 +1,299 @@
-<div align="center">
-
 # 🎙️ Voice Deepfake Detector
 
-### Is This Voice Real or AI-Generated?
+<h3 align="center">Detect the Difference Between Human and AI-Generated Speech</h3>
 
-An audio deepfake detection project that uses signal processing and machine learning to identify potentially AI-generated speech.
+<p align="center">
+  An audio deepfake detection system combining signal processing, LFCC feature extraction, and deep learning to identify potentially synthetic voices.
+</p>
 
-[![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)](https://www.python.org/)
-[![Gradio](https://img.shields.io/badge/Gradio-6.32.0-orange?logo=gradio)](https://www.gradio.app/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow)](https://www.tensorflow.org/)
-[![Hugging Face Spaces](https://img.shields.io/badge/🤗%20Live%20Demo-Hugging%20Face-yellow)](YOUR_HUGGING_FACE_SPACE_URL)
+<p align="center">
+  <a href="https://voice-deepfake-detector-vw3q.onrender.com/">
+    <img src="https://img.shields.io/badge/🚀_Live_Demo-Try_Now-ff6b35?style=for-the-badge" alt="Live Demo">
+  </a>
+  <a href="https://github.com/JiteshJain123/Voice-Deepfake-Detector">
+    <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+</p>
 
-**[🚀 Try the Live Demo](YOUR_HUGGING_FACE_SPACE_URL) · [📂 GitHub Repository](YOUR_GITHUB_REPOSITORY_URL)**
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python">
+  <img src="https://img.shields.io/badge/TensorFlow-2.21-orange?style=flat-square&logo=tensorflow">
+  <img src="https://img.shields.io/badge/Keras-CNN-red?style=flat-square&logo=keras">
+  <img src="https://img.shields.io/badge/Gradio-Interface-ff7c00?style=flat-square">
+  <img src="https://img.shields.io/badge/Deployment-Render-46e3b7?style=flat-square&logo=render">
+</p>
 
 ---
 
-## 📌 Overview
+## 🌐 Live Demo
 
-Voice cloning and AI-generated speech are becoming increasingly realistic. This project explores how audio signal processing and machine learning can help distinguish genuine human speech from synthetic voices.
+<p align="center">
+  <a href="https://voice-deepfake-detector-vw3q.onrender.com/">
+    <img src="https://img.shields.io/badge/OPEN_LIVE_APPLICATION-Voice_Deepfake_Detector-6C63FF?style=for-the-badge" alt="Open Application">
+  </a>
+</p>
 
-The system extracts **Linear Frequency Cepstral Coefficients (LFCC)** from audio recordings and evaluates them using two approaches:
+**Try it:** [voice-deepfake-detector-vw3q.onrender.com](https://voice-deepfake-detector-vw3q.onrender.com/)
 
-- **Gaussian Mixture Model (GMM):** A traditional statistical machine learning approach.
-- **Convolutional Neural Network (CNN):** A deep learning approach that learns patterns from audio features.
+Upload or record an audio sample and receive a prediction showing:
 
-The deployed Gradio application currently uses the trained CNN model to analyze uploaded or recorded voice clips.
+- Predicted classification: Real or Fake.
+- Estimated Fake and Real probabilities.
+- A verdict describing the prediction.
+- Segment-level detection information.
 
-## ✨ Features
+> **Note:** The application is hosted on Render's free tier. It may take some time to start after a period of inactivity.
 
-- 🎤 Upload or record voice samples.
-- 🔊 Process audio at a 16 kHz sampling rate.
-- ✂️ Divide recordings into smaller overlapping frames and speech segments.
-- 📊 Extract LFCC features and temporal derivatives.
-- 🧠 Analyze audio using a trained CNN model.
-- ⚖️ Display estimated real and fake probabilities.
-- 🌐 Interactive web interface built with Gradio.
+## 📌 About the Project
 
-## 🏗️ System Workflow
+With rapid advancements in artificial intelligence, voice cloning and synthetic speech generation have become increasingly realistic. Distinguishing genuine human speech from AI-generated audio is now an important challenge in digital security and media authenticity.
+
+**Voice Deepfake Detector** explores this problem using audio signal processing and machine learning.
+
+The system extracts **Linear Frequency Cepstral Coefficients (LFCC)** from voice recordings and analyzes these features using a trained **Convolutional Neural Network (CNN)**.
+
+The deployed application uses the trained CNN model to classify uploaded or recorded audio as likely real or AI-generated.
+
+### 🎯 Project Objectives
+
+- Explore audio-based deepfake detection techniques.
+- Extract meaningful frequency and temporal characteristics from speech.
+- Apply LFCC feature extraction for audio representation.
+- Develop a CNN-based classification pipeline.
+- Build an interactive web application for real-time user interaction.
+- Evaluate the limitations of deepfake detection on real-world recordings.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🎤 Audio Input | Upload or record voice samples |
+| 🔊 Audio Preprocessing | Convert audio to mono, 16 kHz |
+| 🎵 Feature Extraction | Extract LFCC and temporal derivatives |
+| 🧠 Deep Learning | CNN-based voice classification |
+| ✂️ Segmentation | Analyze recordings in 3-second segments |
+| 📊 Prediction Scores | Display estimated Real and Fake probabilities |
+| 🌐 Interactive UI | User-friendly Gradio interface |
+| ☁️ Cloud Deployment | Hosted on Render |
+
+## 🏗️ System Architecture
+
+The application follows an audio-processing and classification pipeline.
 
 ```text
-        Voice Recording
-               │
-               ▼
-       Audio Preprocessing
-               │
-               ▼
-        Frame Windowing
-          20 ms frames
-          10 ms hop
-               │
-               ▼
-       Short-Time Fourier
-       Transform (STFT)
-               │
-               ▼
-       LFCC Feature Extraction
-               │
-               ▼
-       Delta + Delta-Delta
-               │
-               ▼
-        Trained CNN Model
-               │
-               ▼
-       Prediction & Scoring
-               │
-          ┌────┴────┐
-          ▼         ▼
-        REAL      FAKE
-      Human      AI-generated
-       Voice        Voice
+                 AUDIO INPUT
+                      |
+                      ▼
+              Audio Preprocessing
+                FFmpeg / 16 kHz
+                      |
+                      ▼
+               Audio Segmentation
+                 3-second parts
+                      |
+                      ▼
+              Frame Windowing
+             20 ms frame / 10 ms hop
+                      |
+                      ▼
+          Short-Time Fourier Transform
+                     STFT
+                      |
+                      ▼
+             Linear Filter Bank
+                      |
+                      ▼
+              Logarithmic Energy
+                      |
+                      ▼
+             LFCC Feature Extraction
+                      |
+                      ▼
+              Delta + Delta-Delta
+                      |
+                      ▼
+              Feature Normalization
+                      |
+                      ▼
+                Trained CNN
+                      |
+                      ▼
+              Prediction & Scoring
+                      |
+                ┌─────┴─────┐
+                ▼           ▼
+              REAL         FAKE
+           Human Voice   AI-Generated
 ```
 
-### Audio Feature Extraction
+## 🔬 Audio Feature Extraction
 
-The signal-processing pipeline transforms raw audio into meaningful numerical representations.
+The system transforms raw audio signals into numerical representations that capture useful frequency and temporal characteristics.
+
+### Feature Extraction Pipeline
 
 | Stage | Description |
 |---|---|
-| Windowing | Divides audio into overlapping 20 ms frames. |
-| STFT | Extracts frequency information from each frame. |
-| Linear Filter Bank | Applies 20 linearly spaced frequency filters. |
-| Logarithm | Converts filter-bank energies into a logarithmic representation. |
-| DCT | Produces 20 LFCC coefficients. |
-| Delta Features | Captures first- and second-order temporal changes. |
+| Audio Resampling | Converts audio to 16 kHz |
+| Framing | Uses 20 ms windows |
+| Hop Length | Uses 10 ms between consecutive frames |
+| STFT | Extracts frequency-domain information |
+| Linear Filter Bank | Applies 20 linearly spaced filters |
+| Logarithm | Computes logarithmic filter-bank energies |
+| DCT | Produces 20 LFCC coefficients |
+| Delta | Captures first-order temporal changes |
+| Delta-Delta | Captures second-order temporal changes |
 
-**Final representation:** 60 features per frame — 20 LFCC + 20 Delta + 20 Delta-Delta.
+### Final Feature Representation
 
-## 🤖 Models Compared
+The model uses 60 features per frame:
 
-### 1. LFCC + GMM
+- 20 LFCC coefficients.
+- 20 Delta coefficients.
+- 20 Delta-Delta coefficients.
 
-The traditional approach uses separate Gaussian Mixture Models trained on real and fake voice features. The classification score compares how well the extracted features fit the two distributions.
+These features are normalized using the saved training statistics before being passed to the CNN.
 
-### 2. LFCC + CNN
+## 🧠 Deep Learning Model
 
-The deep learning approach learns discriminative patterns from LFCC feature matrices through convolutional layers.
+The deployed application uses a trained Convolutional Neural Network to learn discriminative patterns from LFCC feature representations.
 
-The experimental CNN architecture uses:
+### CNN Architecture
 
-- Convolutional layer with 16 filters
-- Convolutional layer with 32 filters
-- Convolutional layer with 64 filters
-- Convolutional layer with 64 filters
-- Global average pooling
-- Output layer for fake-voice probability
+The experimental CNN architecture consists of:
 
-The reported model contains approximately 60,993 trainable weights.
+- Convolutional layer with 16 filters.
+- Convolutional layer with 32 filters.
+- Convolutional layer with 64 filters.
+- Convolutional layer with 64 filters.
+- Global Average Pooling.
+- Output layer for binary classification.
 
-> **Deployment note:** The current web application loads `model.keras` and uses the CNN for inference. The GMM is included in the experimental model comparison.
+The reported experimental architecture contains approximately **60,993 trainable parameters**.
+
+> **Deployment:** The current Gradio application loads `model.keras` and uses the CNN for inference. The GMM approach described in the experimental comparison is not part of the deployed inference pipeline.
+
+## 🤖 Experimental Model Comparison
+
+The project explores two approaches to audio deepfake detection.
+
+### 1. LFCC + Gaussian Mixture Model (GMM)
+
+A traditional statistical machine learning approach that models the distribution of extracted features for genuine and spoofed speech.
+
+### 2. LFCC + Convolutional Neural Network (CNN)
+
+A deep learning approach that learns discriminative patterns from LFCC feature matrices through convolutional layers.
+
+The following results are reported from the project's experimental presentation.
+
+### Experimental Results
+
+Equal Error Rate (EER) is used to evaluate model performance. Lower EER indicates better performance at the equal-error operating point.
+
+| Model | Known AI Systems | Unseen AI Systems |
+|---|---:|---:|
+| LFCC + GMM | 8.92% | 15.86% |
+| LFCC + CNN | **0.95%** | **5.92%** |
+
+### Key Observations
+
+- The CNN achieved lower reported EER than the GMM on both test groups.
+- The CNN showed improved performance on previously unseen synthesis systems compared with the GMM.
+- Performance decreased on unseen AI-generation systems.
+- Generalization to unfamiliar voice-generation techniques remains a significant challenge.
+
+### External Real-World Evaluation
+
+The project presentation also reports an additional evaluation using 24 external audio clips.
+
+| Measurement | Result |
+|---|---:|
+| Synthetic clips detected as fake | 12 / 18 |
+| Real clips correctly classified as real | 2 / 6 |
+
+This small external evaluation highlights the difficulty of generalizing to different recording environments and microphones.
+
+*These experimental figures are reported from the project's presentation and have not been independently reproduced in this repository. They should not be interpreted as guaranteed performance of the currently deployed application.*
 
 ## 📚 Dataset
 
-Experiments were conducted using the **ASVspoof 2019 Logical Access (LA)** dataset.
+The project uses the **ASVspoof 2019 Logical Access (LA)** dataset for voice spoofing and synthetic speech research.
 
-| Dataset characteristic | Details |
+The dataset contains genuine and spoofed speech samples, including samples generated using different spoofing systems.
+
+### Dataset Characteristics
+
+| Characteristic | Details |
 |---|---|
+| Dataset | ASVspoof 2019 LA |
+| Audio Sampling Rate | 16 kHz |
 | Speakers | 107 |
-| AI voice-generation systems | 19 |
-| Audio sampling rate | 16 kHz |
-| Total clips | Approximately 121,000 |
-| Training systems | A01–A06 |
-| Development systems | A01–A06 |
-| Evaluation systems | A07–A19 |
+| Spoofing Systems | 19 |
+| Training Systems | A01–A06 |
+| Development Systems | A01–A06 |
+| Evaluation Systems | A07–A19 |
 
-### Dataset splits
+### Dataset Splits
 
-| Split | Real clips | Fake clips |
+| Split | Real Clips | Fake Clips |
 |---|---:|---:|
 | Training | 2,580 | 22,800 |
 | Development | 2,548 | 22,296 |
 | Evaluation | 7,355 | 63,882 |
 
-The evaluation split includes previously unseen AI-generation systems to examine generalization beyond the training systems.
+**Dataset Reference:** [ASVspoof 2019 LA – Zenodo](https://zenodo.org/records/6906306)
 
-**Dataset:** [ASVspoof 2019 LA — Zenodo](https://zenodo.org/records/6906306)
-
-## 📈 Experimental Results
-
-The project presentation reports the following Equal Error Rate (EER) results. Lower EER indicates better performance at the equal-error operating point.
-
-| Model | Known AI systems | Unseen AI systems |
-|---|---:|---:|
-| LFCC + GMM | 8.92% | 15.86% |
-| LFCC + CNN | **0.95%** | **5.92%** |
-
-### Key observations
-
-- The CNN achieved lower EER than the GMM on both reported test groups.
-- On unseen AI systems, the CNN achieved approximately 2.7× lower EER than the GMM.
-- CNN EER increased from 0.95% on known systems to 5.92% on unseen systems.
-- Generalization to unfamiliar synthesis systems remains an important challenge.
-
-### External real-world check
-
-The presentation also reports an additional evaluation on 24 external audio clips:
-
-| Measurement | Result |
-|---|---:|
-| Synthetic clips detected as fake | 12 of 18 |
-| Real clips classified as real | 2 of 6 |
-
-This small external test illustrates that recording conditions and microphone differences can significantly affect detection.
-
-*These results are reported from the project's experiments and have not been independently reproduced in this repository.*
+---
 
 ## 🛠️ Technology Stack
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,tensorflow,github,vscode" alt="Technology Stack">
+</p>
+
 | Category | Technologies |
 |---|---|
-| Programming language | Python |
-| Deep learning | TensorFlow, Keras |
-| Audio processing | Librosa |
-| Numerical computing | NumPy, SciPy |
-| Signal processing | STFT, DCT, LFCC |
-| Machine learning | GMM, CNN |
-| Web interface | Gradio |
-| Deployment | Hugging Face Spaces |
-| Version control | Git, GitHub |
+| Programming Language | Python 3.12 |
+| Deep Learning | TensorFlow, Keras |
+| Audio Processing | Librosa, FFmpeg |
+| Numerical Computing | NumPy, SciPy |
+| Signal Processing | STFT, DCT, LFCC |
+| Machine Learning | CNN |
+| Web Interface | Gradio |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-## 🚀 Run Locally
+## 🚀 Getting Started
+
+Follow these instructions to run the application locally.
 
 ### Prerequisites
+
+Make sure you have installed:
 
 - Python 3.12
 - Git
 - pip
+- FFmpeg
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/JiteshJain123/Voice-Deepfake-Detector.git
+
 cd Voice-Deepfake-Detector
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the environment
+### 3. Activate the Environment
 
 **Windows PowerShell:**
 
@@ -210,21 +301,41 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
 ```
 
-### 5. Start the application
+Install FFmpeg separately and make sure it is available in your system PATH.
+
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open the local Gradio URL displayed in your terminal.
+Open the local Gradio URL displayed in the terminal.
 
-> Note: Local execution requires compatible TensorFlow native binaries and system security permissions. If Windows blocks a native library, use an approved environment or the hosted Space.
+---
+
+## ☁️ Deployment
+
+The application is deployed using **Render**, with GitHub as the source repository.
+
+| Configuration | Value |
+|---|---|
+| Hosting Platform | Render |
+| Repository | GitHub |
+| Runtime | Python 3.12 |
+| Build Command | `apt-get update && apt-get install -y ffmpeg && pip install -r requirements.txt` |
+| Start Command | `python app.py` |
+
+### Deployment URL
+
+[https://voice-deepfake-detector-vw3q.onrender.com/](https://voice-deepfake-detector-vw3q.onrender.com/)
 
 ## 📁 Project Structure
 
@@ -235,57 +346,65 @@ Voice-Deepfake-Detector/
 ├── model.keras         # Trained CNN model
 ├── settings.npz        # Feature normalization and threshold settings
 ├── requirements.txt    # Python dependencies
-├── packages.txt        # System-level dependencies
-├── README.md           # Project documentation
-└── .gitignore          # Git ignored files
+├── packages.txt        # System dependency reference
+├── .python-version     # Python runtime version
+├── .gitignore          # Git ignored files
+└── README.md           # Project documentation
 ```
 
 ## ⚠️ Limitations
 
-- The detector provides estimates, not guaranteed proof of authenticity.
-- Unseen voice-generation systems may reduce detection performance.
-- Background noise and phone-quality audio can affect predictions.
-- Microphone and recording-environment differences can influence classification.
-- The external evaluation indicates that genuine voices recorded in environments unlike the training studio may be misclassified.
-- The reported experiments do not establish reliable performance across every language, microphone or real-world scenario.
+Although the application demonstrates an audio deepfake detection pipeline, it has several limitations:
 
-**Do not use this application as the sole basis for legal, financial, security or other high-stakes decisions.**
+- Predictions are estimates, not guaranteed proof of authenticity.
+- Unseen voice-generation systems may reduce detection performance.
+- Background noise, compression and phone-quality recordings can affect predictions.
+- Different microphones and recording environments may influence classification.
+- Genuine human voices may be incorrectly classified as fake.
+- The model's output percentages are not necessarily statistically calibrated confidence scores.
+- The reported experiments do not establish reliable performance across all languages, microphones or real-world conditions.
+
+**Important:** Do not use this application as the sole basis for legal, financial, security or other high-stakes decisions.
 
 ## 🔮 Future Improvements
 
 - Improve generalization to unseen voice-generation systems.
-- Expand training data across microphones and recording environments.
-- Add support for Hindi and additional languages.
-- Improve robustness against noise and compression.
-- Explore larger pretrained audio models.
-- Conduct broader external evaluations.
+- Expand training data across different microphones and recording environments.
+- Improve robustness against background noise and compression.
+- Explore support for Hindi and additional languages.
+- Experiment with larger pretrained audio models.
+- Improve prediction calibration and reduce false positives.
+- Conduct broader real-world evaluations.
 
 ## 👥 Contributors & Acknowledgements
 
 This project was developed collaboratively by:
 
-- Mahendra Meena
-- Jitesh Jain
-- Dhruv Meena
+- **Mahendra Meena**
+- **Jitesh Jain**
+- **Dhruv Meena**
 
-This repository builds upon the original project and its research. Original authorship, applicable licenses and copyright notices should be preserved. Individual contributions should be described accurately.
+This repository builds upon the original project and its research. Original authorship, applicable licenses and copyright notices should be preserved. Individual contributions should be represented accurately.
 
 ## 📖 References
 
-1. Wang et al. — [ASVspoof 2019 Database](https://arxiv.org/abs/1911.01601)
-2. Todisco et al. — [ASVspoof 2019 Challenge and Baselines](https://arxiv.org/abs/1904.05441)
-3. [ASVspoof 2019 Dataset — Zenodo](https://zenodo.org/records/6906306)
-4. Müller et al. — [Does Audio Deepfake Detection Generalize?](https://arxiv.org/abs/2203.16263)
+1. [ASVspoof 2019 Database](https://arxiv.org/abs/1911.01601)
+2. [ASVspoof 2019 Challenge and Baselines](https://arxiv.org/abs/1904.05441)
+3. [ASVspoof 2019 Dataset – Zenodo](https://zenodo.org/records/6906306)
+4. [Does Audio Deepfake Detection Generalize?](https://arxiv.org/abs/2203.16263)
 5. [Librosa Documentation](https://librosa.org/)
 6. [TensorFlow Documentation](https://www.tensorflow.org/)
 7. [Gradio Documentation](https://www.gradio.app/)
+8. [Render Documentation](https://render.com/docs)
 
 ---
 
-<div align="center">
-
-**Built for exploring audio signal processing and AI-generated speech detection.**
-
-🎙️ Voice Deepfake Detector
-
-</div>
+<p align="center">
+  <b>🎙️ Voice Deepfake Detector</b>
+  <br>
+  <i>Exploring the intersection of audio signal processing and artificial intelligence.</i>
+  <br><br>
+  <a href="https://voice-deepfake-detector-vw3q.onrender.com/">Live Demo</a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/JiteshJain123/Voice-Deepfake-Detector">GitHub Repository</a>
+</p>
