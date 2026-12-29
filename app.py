@@ -4,6 +4,8 @@ import numpy as np
 import librosa
 import gradio as gr
 import keras
+import subprocess
+import tempfile
 
 from scipy.fft import dct
 
@@ -28,6 +30,30 @@ SEGMENT = SAMPLE_RATE * SEGMENT_DURATION
 SERVER_NAME = "0.0.0.0"
 SERVER_PORT = int(os.environ.get("PORT", 10000))
 
+def load_audio(audio_path):
+    with tempfile.TemporaryDirectory() as temp_dir:
+        wav_path = os.path.join(temp_dir, "converted.wav")
+
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i", audio_path,
+                "-ar", str(SAMPLE_RATE),
+                "-ac", "1",
+                wav_path
+            ],
+            check=True,
+            capture_output=True
+        )
+
+        signal, _ = librosa.load(
+            wav_path,
+            sr=SAMPLE_RATE,
+            mono=True
+        )
+
+    return signal
 
 # --------------------------------------------------
 # Load model and settings
@@ -190,11 +216,7 @@ def check_voice(audio_path):
 
     try:
 
-        signal, _ = librosa.load(
-            audio_path,
-            sr=SAMPLE_RATE,
-            mono=True
-        )
+        signal = load_audio(audio_path)
 
         if len(signal) < SAMPLE_RATE // 2:
             return None, (
